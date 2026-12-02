@@ -5,134 +5,213 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Harith Mahmood | Infrastructure Security Engineer</title>
 <meta name="description" content="Harith Mahmood: Infrastructure Security Engineer with 13+ years across networks, virtualization, cloud and security in Iraq.">
+<meta name="theme-color" content="#070a0f">
 <meta property="og:title" content="Harith Mahmood | Infrastructure Security Engineer">
 <meta property="og:description" content="Networks, virtualization, cloud and security. Projects, experience and certifications.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f6f7f9; --surface:#ffffff; --text:#111827; --muted:#5b6474;
-  --line:#e3e6eb; --accent:#0e7490; --accent-soft:#e0f2f6; --dot:#16a34a;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0b0f14; --surface:#121820; --text:#e6e9ee; --muted:#9aa4b2;
-    --line:#222b36; --accent:#22d3ee; --accent-soft:#0f2a33; --dot:#4ade80;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0b0f14; --surface:#121820; --text:#e6e9ee; --muted:#9aa4b2;
-  --line:#222b36; --accent:#22d3ee; --accent-soft:#0f2a33; --dot:#4ade80;
+  --bg:#070a0f; --bg2:#0b1018; --surface:rgba(255,255,255,.035); --surface-solid:#0e141d;
+  --text:#e8ecf2; --muted:#8e99a8; --line:rgba(255,255,255,.08); --line-strong:rgba(255,255,255,.16);
+  --c1:#22d3ee; --c2:#818cf8; --c3:#34d399;
+  --grad:linear-gradient(120deg,var(--c1),var(--c2) 60%,var(--c3));
+  --radius:16px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);
-  font-family:Inter,system-ui,-apple-system,sans-serif;line-height:1.65;font-size:16px}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text);overflow-x:hidden;
+  font-family:Inter,system-ui,-apple-system,sans-serif;line-height:1.65;font-size:16px;
+  -webkit-font-smoothing:antialiased}
+::selection{background:rgba(34,211,238,.3)}
+a{color:var(--c1);text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px;position:relative;z-index:1}
 .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
 
-nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);
-  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
-.brand{font-weight:700;color:var(--text)}
-.brand:hover{text-decoration:none}
-nav .links{display:flex;gap:20px;font-size:14px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
-nav .links a{color:var(--muted)}
-nav .links a:hover{color:var(--text);text-decoration:none}
-@media (max-width:640px){ .brand{display:none} nav .links{gap:16px} }
+/* ---------- ambient background ---------- */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg::before{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:56px 56px;opacity:.45;
+  -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);
+          mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%)}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;animation:float 18s ease-in-out infinite alternate}
+.blob.a{width:520px;height:520px;background:#0891b2;top:-160px;left:-120px}
+.blob.b{width:460px;height:460px;background:#6366f1;top:-80px;right:-160px;animation-delay:-6s}
+.blob.c{width:380px;height:380px;background:#059669;top:55%;left:60%;opacity:.12;animation-delay:-12s}
+@keyframes float{to{transform:translate(60px,40px) scale(1.08)}}
 
-header{padding:72px 0 48px}
-.hero{display:flex;gap:32px;align-items:center;flex-wrap:wrap}
-.avatar{width:128px;height:128px;border-radius:50%;flex:none;display:grid;place-items:center;
-  background:var(--accent-soft);color:var(--accent);font-size:40px;font-weight:700;overflow:hidden;
-  box-shadow:0 0 0 1px var(--line)}
-.avatar img{width:100%;height:100%;object-fit:cover}
-.hero-text{flex:1;min-width:260px}
-.status{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);
-  border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:var(--surface)}
-.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--dot)}
-h1{font-size:clamp(32px,6vw,48px);margin:14px 0 4px;line-height:1.15;letter-spacing:-.02em}
-.role{color:var(--accent);font-weight:600;font-size:18px;margin:0 0 14px}
-.bio{color:var(--muted);margin:0;max-width:62ch}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.btn{display:inline-block;padding:9px 18px;border-radius:8px;border:1px solid var(--line);
-  background:var(--surface);color:var(--text);font-size:14px;font-weight:500}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-:root[data-theme="dark"] .btn.primary{color:#04232b}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .btn.primary{color:#04232b} }
-.btn:hover{text-decoration:none;border-color:var(--accent)}
+/* ---------- nav ---------- */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--grad);z-index:30}
+nav{position:sticky;top:0;z-index:20;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
+nav.scrolled{background:rgba(7,10,15,.7);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{font-weight:700;color:var(--text);display:flex;align-items:center;gap:10px}
+.brand .mark{width:30px;height:30px;border-radius:9px;background:var(--grad);display:grid;place-items:center;
+  color:#04121a;font-size:13px;font-weight:800}
+.links{display:flex;gap:4px;font-size:14px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{color:var(--muted);padding:6px 12px;border-radius:999px;transition:color .2s,background .2s}
+.links a:hover{color:var(--text)}
+.links a.active{color:var(--text);background:rgba(255,255,255,.07)}
+@media (max-width:700px){ .brand span{display:none} .links a{padding:6px 9px} }
 
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:40px}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
-.stat b{display:block;font-size:26px;letter-spacing:-.02em}
-.stat span{color:var(--muted);font-size:13px}
-@media (max-width:640px){ .stats{grid-template-columns:repeat(2,1fr)} }
+/* ---------- hero ---------- */
+header{padding:88px 0 40px;min-height:calc(100vh - 64px);display:flex;flex-direction:column;justify-content:center}
+.hero{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center}
+@media (max-width:800px){ .hero{grid-template-columns:1fr} .hero .avatar-wrap{order:-1} header{min-height:auto;padding-top:48px} }
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:5px 14px;background:var(--surface);backdrop-filter:blur(8px)}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:var(--c3);box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:ping 2.2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+h1{font-size:clamp(40px,8vw,76px);margin:18px 0 6px;line-height:1.02;letter-spacing:-.04em;font-weight:800}
+.grad-text{background:var(--grad);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 8s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.typer{font-family:"JetBrains Mono",monospace;font-size:clamp(15px,2.4vw,19px);color:var(--c1);margin:0 0 20px;min-height:1.6em}
+.typer .pre{color:var(--muted)}
+.typer .caret{display:inline-block;width:9px;height:1.1em;background:var(--c1);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.bio{color:var(--muted);margin:0;max-width:60ch;font-size:17px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{position:relative;display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:12px;
+  border:1px solid var(--line-strong);background:var(--surface);color:var(--text);font-size:14.5px;font-weight:600;
+  transition:transform .2s,border-color .2s,background .2s,box-shadow .2s;backdrop-filter:blur(8px)}
+.btn:hover{transform:translateY(-2px);border-color:rgba(34,211,238,.5);background:rgba(34,211,238,.06)}
+.btn.primary{background:var(--grad);border-color:transparent;color:#04121a;box-shadow:0 8px 30px -8px rgba(34,211,238,.55)}
+.btn.primary:hover{box-shadow:0 12px 40px -8px rgba(129,140,248,.7);background:var(--grad)}
+.btn svg{width:16px;height:16px}
 
-section{padding:56px 0;border-top:1px solid var(--line)}
-.eyebrow{font-size:12px;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px}
-h2{font-size:28px;margin:0 0 28px;letter-spacing:-.01em}
-h3{margin:0;font-size:17px;line-height:1.4}
+.avatar-wrap{position:relative;width:220px;height:220px}
+.avatar-wrap::before{content:"";position:absolute;inset:-3px;border-radius:50%;
+  background:conic-gradient(from 0deg,var(--c1),var(--c2),var(--c3),var(--c1));animation:spin 8s linear infinite}
+.avatar-wrap::after{content:"";position:absolute;inset:-30px;border-radius:50%;background:var(--grad);filter:blur(50px);opacity:.25;z-index:-1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.avatar{position:absolute;inset:3px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;overflow:hidden;
+  font-size:64px;font-weight:800;letter-spacing:-.04em}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (max-width:800px){ .avatar-wrap{width:120px;height:120px} .avatar{font-size:36px} }
 
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;
-  display:flex;flex-direction:column;gap:10px}
-.card .org{font-size:13px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:64px}
+@media (max-width:700px){ .stats{grid-template-columns:repeat(2,1fr);margin-top:40px} }
+.stat{padding:20px}
+.stat b{display:block;font-size:34px;letter-spacing:-.03em;font-weight:800;line-height:1.1}
+.stat > span{color:var(--muted);font-size:13px}
+.scroll-hint{margin:40px auto 0;width:24px;height:38px;border:2px solid var(--line-strong);border-radius:14px;position:relative}
+.scroll-hint::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--c1);animation:wheel 1.8s infinite}
+@keyframes wheel{to{transform:translateY(12px);opacity:0}}
+@media (max-width:800px){ .scroll-hint{display:none} }
+
+/* ---------- glass cards with spotlight ---------- */
+.glass{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow:hidden;
+  transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+.glass::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(34,211,238,.10),transparent 45%)}
+.glass:hover{border-color:var(--line-strong);transform:translateY(-4px);box-shadow:0 20px 40px -20px rgba(0,0,0,.8)}
+.glass:hover::before{opacity:1}
+
+/* ---------- sections ---------- */
+section{padding:96px 0 0}
+.eyebrow{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--c1);margin:0 0 10px}
+h2{font-size:clamp(30px,4.5vw,44px);margin:0 0 36px;letter-spacing:-.03em;line-height:1.1;font-weight:800}
+h3{margin:0;font-size:17px;line-height:1.4;font-weight:650}
+
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:-12px 0 24px}
+.filter{font:inherit;font-size:13.5px;color:var(--muted);background:var(--surface);border:1px solid var(--line);
+  border-radius:999px;padding:6px 14px;cursor:pointer;transition:all .2s}
+.filter:hover{color:var(--text);border-color:var(--line-strong)}
+.filter.on{color:#04121a;background:var(--c1);border-color:var(--c1);font-weight:600}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{padding:24px;display:flex;flex-direction:column;gap:10px}
+.card.hide{display:none}
+.card .org{font-size:12.5px;color:var(--muted);font-family:"JetBrains Mono",monospace}
 .card p{margin:0;color:var(--muted);font-size:14.5px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
-.tag{background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:2px 8px;font-size:12px;font-weight:500}
-.more{margin-top:20px;color:var(--muted);font-size:14.5px}
-.more ul{margin:8px 0 0;padding-left:18px;columns:2;column-gap:32px}
-@media (max-width:640px){ .more ul{columns:1} }
+.card .icon{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;margin-bottom:4px;
+  background:rgba(34,211,238,.1);color:var(--c1);border:1px solid rgba(34,211,238,.2)}
+.card .icon svg{width:20px;height:20px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tag{background:rgba(255,255,255,.05);color:#b9c3d0;border:1px solid var(--line);border-radius:7px;padding:2px 9px;font-size:12px;font-weight:500;transition:all .2s}
+.glass:hover .tag{border-color:rgba(34,211,238,.25);color:var(--c1)}
+.more{margin-top:20px;padding:22px 24px;color:var(--muted);font-size:14.5px}
+.more strong{color:var(--text)}
+.more ul{margin:10px 0 0;padding-left:18px;columns:2;column-gap:32px}
+.more li{margin-bottom:4px}
+@media (max-width:700px){ .more ul{columns:1} }
 
-.timeline{position:relative;padding-left:24px}
-.timeline::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line)}
-.job{position:relative;margin-bottom:32px}
-.job:last-child{margin-bottom:0}
-.job::before{content:"";position:absolute;left:-24px;top:7px;width:12px;height:12px;border-radius:50%;
-  background:var(--bg);border:2px solid var(--accent)}
+/* timeline */
+.timeline{position:relative;padding-left:32px}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.timeline .fill{position:absolute;left:7px;top:8px;width:2px;height:0;background:var(--grad);transition:height .2s linear}
+.job{position:relative;margin-bottom:20px;padding:22px 24px}
+.job::after{content:"";position:absolute;left:-32px;top:28px;width:16px;height:16px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--c1);box-shadow:0 0 0 4px var(--bg),0 0 16px rgba(34,211,238,.6)}
+.job.glass{overflow:visible}
 .job-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
-.job .when{font-size:13px;color:var(--muted)}
-.job .org{color:var(--accent);font-weight:500;font-size:14.5px}
-.job ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:14.5px}
+.job .when{font-size:12.5px;color:var(--muted);font-family:"JetBrains Mono",monospace}
+.job .org{color:var(--c1);font-weight:500;font-size:14px}
+.job ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:14.5px}
 .job li{margin-bottom:4px}
-.sub{margin-top:10px;padding-left:14px;border-left:2px solid var(--line)}
+.sub{margin-top:14px;padding-left:16px;border-left:2px solid var(--line)}
+.sub strong{font-weight:600}
 
-.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
-.skill h3{font-size:14px;margin-bottom:10px}
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.skill{padding:22px}
+.skill h3{font-size:15px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.skill h3 i{width:8px;height:8px;border-radius:2px;background:var(--grad);display:inline-block}
 
-.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
-.cert{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);
-  border-radius:12px;padding:14px 16px}
-.cert .logo{flex:none;width:38px;height:38px;border-radius:8px;display:grid;place-items:center;
-  font-size:11px;font-weight:700;background:var(--accent-soft);color:var(--accent)}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.cert{display:flex;gap:14px;align-items:flex-start;padding:16px 18px}
+.cert .logo{flex:none;width:42px;height:42px;border-radius:10px;display:grid;place-items:center;
+  font-size:12px;font-weight:800;font-family:"JetBrains Mono",monospace;border:1px solid var(--line-strong);background:rgba(255,255,255,.04)}
+.logo.ms{color:#60a5fa}.logo.hw{color:#f87171}.logo.vm{color:#34d399}.logo.in{color:#38bdf8}.logo.cs{color:#22d3ee}
 .cert h3{font-size:14.5px}
-.cert .meta{font-size:13px;color:var(--muted)}
-.award{font-size:12px;color:var(--dot);font-weight:600}
+.cert .meta{font-size:12.5px;color:var(--muted);font-family:"JetBrains Mono",monospace}
+.award{display:inline-block;margin-top:6px;font-size:12px;color:#fbbf24;font-weight:600;
+  background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.25);border-radius:6px;padding:1px 8px}
+
+.edu{padding:26px}
+.edu .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.edu p{color:var(--muted);margin:8px 0 0}
+.edu .when{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--muted)}
 
 .chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14.5px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:14.5px;
+  transition:all .25s}
+.chip:hover{border-color:rgba(34,211,238,.5);color:var(--c1);transform:translateY(-2px)}
 
-.edu{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.contact-box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px}
-.contact-box p{color:var(--muted);margin:0 0 18px;max-width:60ch}
-footer{padding:28px 0 40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+.contact{margin-top:96px;padding:56px 32px;text-align:center}
+.contact::after{content:"";position:absolute;inset:auto -20% -60% -20%;height:100%;background:var(--grad);filter:blur(100px);opacity:.18;pointer-events:none}
+.contact h2{margin-bottom:12px}
+.contact p{color:var(--muted);margin:0 auto 26px;max-width:54ch}
+.contact .actions{justify-content:center;margin-top:0}
+footer{padding:40px 0 48px;color:var(--muted);font-size:13px;text-align:center}
+
+/* ---------- reveal on scroll (only when JS is on) ---------- */
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
-
 <!--
   Editing tips:
   - Photo: put your photo next to this file named photo.jpg (square works best).
   - CV: put your CV next to this file named cv.pdf.
-  - To add a project or certificate, copy a whole card block and edit it.
+  - To add a project, copy a whole <article class="card ..."> block. data-cat can be: security, cloud, infra, apps
 -->
+<div class="bg" aria-hidden="true"><div class="blob a"></div><div class="blob b"></div><div class="blob c"></div></div>
+<div class="progress" id="progress"></div>
 
-<nav>
+<nav id="nav">
   <div class="wrap">
-    <a class="brand" href="#top">Harith Mahmood</a>
+    <a class="brand" href="#top"><span class="mark">HM</span><span>Harith Mahmood</span></a>
     <div class="links">
       <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
@@ -146,90 +225,106 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:13px;border-top:1px soli
 <main class="wrap" id="top">
   <header>
     <div class="hero">
-      <div class="avatar" aria-hidden="true">
-        <img src="photo.jpg" alt="" onerror="this.remove()">HM
-      </div>
-      <div class="hero-text">
-        <span class="status">Mosul, Iraq · Open to opportunities</span>
-        <h1>Harith Mahmood</h1>
-        <p class="role">Infrastructure Security Engineer</p>
-        <p class="bio">I design, secure and run the infrastructure that organizations depend on: enterprise networks, virtualized data centers, hybrid cloud and identity. Over 13 years I've worked across ISPs, a national LTE telecom operator and a university, from perimeter firewalls and Zero Trust access to VMware, OpenStack and Microsoft 365.</p>
-        <div class="actions">
-          <a class="btn primary" href="mailto:harithm260@gmail.com">Email me</a>
-          <a class="btn" href="https://www.linkedin.com/in/harithmmj" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="btn" href="cv.pdf" target="_blank">Download CV</a>
+      <div>
+        <span class="badge reveal"><span class="dot"></span>Based in Mosul, Iraq</span>
+        <h1 class="reveal">Harith<br><span class="grad-text">Mahmood</span></h1>
+        <p class="typer reveal"><span class="pre">$ </span><span id="typed">Infrastructure Security Engineer</span><span class="caret"></span></p>
+        <p class="bio reveal">I design, secure and run the infrastructure that organizations depend on: enterprise networks, virtualized data centers, hybrid cloud and identity. Over 13 years I've worked across ISPs, a national LTE telecom operator and a university, from perimeter firewalls and Zero Trust access to VMware, OpenStack and Microsoft 365.</p>
+        <div class="actions reveal">
+          <a class="btn primary" href="mailto:harithm260@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email me</a>
+          <a class="btn" href="https://www.linkedin.com/in/harithmmj" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>LinkedIn</a>
+          <a class="btn" href="cv.pdf" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>Download CV</a>
         </div>
+      </div>
+      <div class="avatar-wrap reveal" aria-hidden="true">
+        <div class="avatar"><span class="grad-text">HM</span><img src="photo.jpg" alt="" onerror="this.remove()"></div>
       </div>
     </div>
     <div class="stats">
-      <div class="stat"><b>13+</b><span>Years in networks &amp; infrastructure</span></div>
-      <div class="stat"><b>18</b><span>Certifications</span></div>
-      <div class="stat"><b>15+</b><span>Delivered projects</span></div>
-      <div class="stat"><b>99.9%</b><span>Network uptime achieved</span></div>
+      <div class="stat glass reveal"><b><span data-count="13">13</span>+</b><span>Years in networks &amp; infrastructure</span></div>
+      <div class="stat glass reveal"><b><span data-count="18">18</span></b><span>Certifications</span></div>
+      <div class="stat glass reveal"><b><span data-count="15">15</span>+</b><span>Delivered projects</span></div>
+      <div class="stat glass reveal"><b><span data-count="99.9" data-dec="1">99.9</span>%</b><span>Network uptime achieved</span></div>
     </div>
+    <div class="scroll-hint" aria-hidden="true"></div>
   </header>
 
   <section id="projects">
-    <p class="eyebrow">Selected work</p>
-    <h2>Projects</h2>
+    <p class="eyebrow reveal">// selected work</p>
+    <h2 class="reveal">Projects</h2>
+    <div class="filters reveal" role="group" aria-label="Filter projects">
+      <button class="filter on" data-f="all">All</button>
+      <button class="filter" data-f="security">Security</button>
+      <button class="filter" data-f="cloud">Cloud &amp; Identity</button>
+      <button class="filter" data-f="infra">Infrastructure</button>
+    </div>
     <div class="grid">
-      <article class="card">
+      <article class="card glass reveal" data-cat="cloud">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4 12.5 3.5 3.5 0 0 0 6.5 19z"/></svg></div>
         <span class="org">Ninevah University · 2026</span>
         <h3>Microsoft 365 Cloud &amp; Digital Transformation</h3>
         <p>Deployed and integrated Entra ID, Teams, Power Apps, Power Automate and Microsoft 365 to automate administrative workflows, centralize user and device identity, and lay the foundation for a university-wide digital workplace.</p>
         <div class="tags"><span class="tag">Microsoft 365</span><span class="tag">Entra ID</span><span class="tag">Power Automate</span></div>
       </article>
-      <article class="card">
+      <article class="card glass reveal" data-cat="security">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg></div>
         <span class="org">Ninevah University · 2026</span>
         <h3>Enterprise Firewall Implementation</h3>
         <p>Implemented a FortiGate 200F at the campus perimeter: firewall policies, VLAN segmentation, routing, NAT and secure access controls, with ongoing monitoring and tuning for consistent enforcement across the network.</p>
         <div class="tags"><span class="tag">FortiGate</span><span class="tag">Network Security</span><span class="tag">VLAN</span></div>
       </article>
-      <article class="card">
+      <article class="card glass reveal" data-cat="security cloud">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
         <span class="org">Ninevah University · 2026</span>
         <h3>Cloudflare Zero Trust Access (ZTNA)</h3>
         <p>Rolled out Cloudflare Zero Trust to give staff secure, identity-based access to internal services without exposing them to the internet.</p>
         <div class="tags"><span class="tag">Cloudflare</span><span class="tag">Zero Trust</span></div>
       </article>
-      <article class="card">
-        <span class="org">College of Medicine, Ninevah University · 2025</span>
+      <article class="card glass reveal" data-cat="infra">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a14 14 0 0 1 20 0"/><circle cx="12" cy="19" r="1"/></svg></div>
+        <span class="org">College of Medicine · 2025</span>
         <h3>E-Examination Infrastructure Redesign</h3>
         <p>Rebuilt the college's IT infrastructure from scratch with new routers, switches, servers and access points from Huawei, MikroTik, Ubiquiti and Microsoft. It now runs online exams for about 300 students at once.</p>
         <div class="tags"><span class="tag">Networking</span><span class="tag">Wi-Fi</span><span class="tag">Servers</span></div>
       </article>
-      <article class="card">
+      <article class="card glass reveal" data-cat="infra">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zm0 0A2 2 0 0 0 6 22h14"/></svg></div>
         <span class="org">Ninevah University · 2024</span>
         <h3>Open Journal System (OJS) Deployment</h3>
         <p>Deployed OJS for academic submissions, peer review and editorial workflows, with multi-journal support, university branding, email notifications, role-based access and staff training.</p>
         <div class="tags"><span class="tag">Linux</span><span class="tag">Web Apps</span><span class="tag">Email</span></div>
       </article>
-      <article class="card">
+      <article class="card glass reveal" data-cat="cloud">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
         <span class="org">Fastlink Telecom · 2024</span>
         <h3>Domain Migration to Microsoft 365</h3>
         <p>Moved the company to a new secure domain: SSL, Microsoft licensing, email migration to Microsoft 365, server virtualization, call-center infrastructure and every employee PC joined to the new domain.</p>
         <div class="tags"><span class="tag">Active Directory</span><span class="tag">Azure</span><span class="tag">M365</span></div>
       </article>
-      <article class="card">
+      <article class="card glass reveal" data-cat="infra security">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
         <span class="org">Fastlink Telecom · 2024</span>
         <h3>Veeam Optimization &amp; Security</h3>
         <p>Redesigned Veeam Backup &amp; Replication for performance and reliability, added Veeam ONE for monitoring and reporting, and extended protection to every endpoint with Veeam PC Backup.</p>
         <div class="tags"><span class="tag">Veeam</span><span class="tag">Backup</span><span class="tag">DR</span></div>
       </article>
-      <article class="card">
+      <article class="card glass reveal" data-cat="infra cloud">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 20h14M8 20V10M16 20V10M12 20V4M4 10h16"/></svg></div>
         <span class="org">Fastlink Telecom · 2023</span>
         <h3>LTE Core Swap &amp; Modernization</h3>
         <p>Took part in replacing and modernizing the LTE core on Huawei NFV and OpenStack to improve performance, scalability and reliability for mobile subscribers.</p>
         <div class="tags"><span class="tag">NFV</span><span class="tag">OpenStack</span><span class="tag">LTE</span></div>
       </article>
-      <article class="card">
+      <article class="card glass reveal" data-cat="infra">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></div>
         <span class="org">Fastlink Telecom · 2023</span>
         <h3>Dell Storage Swap</h3>
         <p>Migrated from Dell Unity to PowerStore and integrated Veeam with VMware-compatible storage, Cisco MDS SAN switches and Data Domain for secure, scalable data protection.</p>
         <div class="tags"><span class="tag">SAN</span><span class="tag">PowerStore</span><span class="tag">VMware</span></div>
       </article>
     </div>
-    <div class="more">
-      <strong>Also delivered:</strong>
+    <div class="more glass reveal">
+      <strong>Also delivered</strong>
       <ul>
         <li>Warith International Cancer Institution: Veeam backup system (2025)</li>
         <li>Ministry of Planning: census project infrastructure (2024)</li>
@@ -242,10 +337,11 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:13px;border-top:1px soli
   </section>
 
   <section id="experience">
-    <p class="eyebrow">Career</p>
-    <h2>Experience</h2>
-    <div class="timeline">
-      <div class="job">
+    <p class="eyebrow reveal">// career</p>
+    <h2 class="reveal">Experience</h2>
+    <div class="timeline" id="timeline">
+      <div class="fill" id="tlfill"></div>
+      <div class="job glass reveal">
         <div class="job-head"><h3>Ninevah University</h3><span class="when">Dec 2024 – Present</span></div>
         <div class="org">Mosul, Iraq</div>
         <div class="sub">
@@ -264,7 +360,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:13px;border-top:1px soli
           </ul>
         </div>
       </div>
-      <div class="job">
+      <div class="job glass reveal">
         <div class="job-head"><h3>Infrastructure Engineer</h3><span class="when">Dec 2021 – Nov 2024</span></div>
         <div class="org">Fastlink Telecom · Erbil, Iraq</div>
         <ul>
@@ -275,7 +371,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:13px;border-top:1px soli
           <li>Administered call-center VoIP (Cisco CUCM, UCCX, Calabrio) and led team initiatives.</li>
         </ul>
       </div>
-      <div class="job">
+      <div class="job glass reveal">
         <div class="job-head"><h3>Network Engineer</h3><span class="when">Oct 2018 – Jul 2021</span></div>
         <div class="org">CloudTech IT Solutions · Mosul, Iraq</div>
         <ul>
@@ -283,71 +379,67 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:13px;border-top:1px soli
           <li>Deployed firewalls, VPNs and access controls to harden client networks.</li>
         </ul>
       </div>
-      <div class="job">
+      <div class="job glass reveal">
         <div class="job-head"><h3>Seeds for the Future Intern</h3><span class="when">Jun 2020 – Oct 2020</span></div>
         <div class="org">Huawei · Remote</div>
-        <ul>
-          <li>Hands-on training in data communication, network security, WLAN, cloud, AI and 5G.</li>
-        </ul>
+        <ul><li>Hands-on training in data communication, network security, WLAN, cloud, AI and 5G.</li></ul>
       </div>
-      <div class="job">
+      <div class="job glass reveal">
         <div class="job-head"><h3>Network Administrator</h3><span class="when">Jan 2013 – Dec 2017</span></div>
         <div class="org">UF-Link ISP · Mosul, Iraq</div>
-        <ul>
-          <li>Monitored ISP network operations, configured equipment and provided first-line support.</li>
-        </ul>
+        <ul><li>Monitored ISP network operations, configured equipment and provided first-line support.</li></ul>
       </div>
     </div>
   </section>
 
   <section id="skills">
-    <p class="eyebrow">Toolbox</p>
-    <h2>Skills</h2>
+    <p class="eyebrow reveal">// toolbox</p>
+    <h2 class="reveal">Skills</h2>
     <div class="skills">
-      <div class="card skill"><h3>Security</h3><div class="tags"><span class="tag">FortiGate</span><span class="tag">FortiWeb / WAF</span><span class="tag">Cloudflare Zero Trust</span><span class="tag">SentinelOne XDR</span><span class="tag">IronPort</span><span class="tag">Nmap</span><span class="tag">Security Policy</span></div></div>
-      <div class="card skill"><h3>Cloud &amp; Identity</h3><div class="tags"><span class="tag">Microsoft Azure</span><span class="tag">Entra ID</span><span class="tag">Microsoft 365</span><span class="tag">AWS</span><span class="tag">OpenStack</span><span class="tag">Huawei LTE Cloud</span></div></div>
-      <div class="card skill"><h3>Virtualization &amp; Servers</h3><div class="tags"><span class="tag">VMware vSphere</span><span class="tag">ESXi / vCenter</span><span class="tag">KVM</span><span class="tag">Cisco HyperFlex</span><span class="tag">Cisco UCS</span><span class="tag">HPE ProLiant</span></div></div>
-      <div class="card skill"><h3>Storage &amp; Backup</h3><div class="tags"><span class="tag">Veeam B&amp;R</span><span class="tag">Veeam ONE</span><span class="tag">Dell PowerStore</span><span class="tag">Dell Unity</span><span class="tag">Data Domain</span><span class="tag">Huawei OceanStor</span></div></div>
-      <div class="card skill"><h3>Networking</h3><div class="tags"><span class="tag">Cisco</span><span class="tag">Huawei</span><span class="tag">MikroTik</span><span class="tag">OSPF</span><span class="tag">VLAN</span><span class="tag">VPN</span><span class="tag">SAN switching</span></div></div>
-      <div class="card skill"><h3>Systems</h3><div class="tags"><span class="tag">Windows Server</span><span class="tag">Active Directory</span><span class="tag">Exchange</span><span class="tag">Linux (Ubuntu, CentOS)</span><span class="tag">Nginx</span><span class="tag">IIS</span></div></div>
-      <div class="card skill"><h3>DevOps &amp; Automation</h3><div class="tags"><span class="tag">Python</span><span class="tag">PowerShell</span><span class="tag">Bash</span><span class="tag">Terraform</span><span class="tag">Jenkins</span><span class="tag">Docker</span><span class="tag">Kubernetes</span></div></div>
-      <div class="card skill"><h3>AI &amp; Data</h3><div class="tags"><span class="tag">NLP</span><span class="tag">TensorFlow</span><span class="tag">PyTorch</span><span class="tag">Transformers</span><span class="tag">SQL Server</span><span class="tag">PostgreSQL</span></div></div>
+      <div class="skill glass reveal"><h3><i></i>Security</h3><div class="tags"><span class="tag">FortiGate</span><span class="tag">FortiWeb / WAF</span><span class="tag">Cloudflare Zero Trust</span><span class="tag">SentinelOne XDR</span><span class="tag">IronPort</span><span class="tag">Nmap</span><span class="tag">Security Policy</span></div></div>
+      <div class="skill glass reveal"><h3><i></i>Cloud &amp; Identity</h3><div class="tags"><span class="tag">Microsoft Azure</span><span class="tag">Entra ID</span><span class="tag">Microsoft 365</span><span class="tag">AWS</span><span class="tag">OpenStack</span><span class="tag">Huawei LTE Cloud</span></div></div>
+      <div class="skill glass reveal"><h3><i></i>Virtualization &amp; Servers</h3><div class="tags"><span class="tag">VMware vSphere</span><span class="tag">ESXi / vCenter</span><span class="tag">KVM</span><span class="tag">Cisco HyperFlex</span><span class="tag">Cisco UCS</span><span class="tag">HPE ProLiant</span></div></div>
+      <div class="skill glass reveal"><h3><i></i>Storage &amp; Backup</h3><div class="tags"><span class="tag">Veeam B&amp;R</span><span class="tag">Veeam ONE</span><span class="tag">Dell PowerStore</span><span class="tag">Dell Unity</span><span class="tag">Data Domain</span><span class="tag">Huawei OceanStor</span></div></div>
+      <div class="skill glass reveal"><h3><i></i>Networking</h3><div class="tags"><span class="tag">Cisco</span><span class="tag">Huawei</span><span class="tag">MikroTik</span><span class="tag">OSPF</span><span class="tag">VLAN</span><span class="tag">VPN</span><span class="tag">SAN switching</span></div></div>
+      <div class="skill glass reveal"><h3><i></i>Systems</h3><div class="tags"><span class="tag">Windows Server</span><span class="tag">Active Directory</span><span class="tag">Exchange</span><span class="tag">Linux (Ubuntu, CentOS)</span><span class="tag">Nginx</span><span class="tag">IIS</span></div></div>
+      <div class="skill glass reveal"><h3><i></i>DevOps &amp; Automation</h3><div class="tags"><span class="tag">Python</span><span class="tag">PowerShell</span><span class="tag">Bash</span><span class="tag">Terraform</span><span class="tag">Jenkins</span><span class="tag">Docker</span><span class="tag">Kubernetes</span></div></div>
+      <div class="skill glass reveal"><h3><i></i>AI &amp; Data</h3><div class="tags"><span class="tag">NLP</span><span class="tag">TensorFlow</span><span class="tag">PyTorch</span><span class="tag">Transformers</span><span class="tag">SQL Server</span><span class="tag">PostgreSQL</span></div></div>
     </div>
   </section>
 
   <section id="certifications">
-    <p class="eyebrow">Credentials</p>
-    <h2>Certifications &amp; Awards</h2>
+    <p class="eyebrow reveal">// credentials</p>
+    <h2 class="reveal">Certifications &amp; Awards</h2>
     <div class="certs">
-      <div class="cert"><span class="logo">MS</span><div><h3>Azure Security Engineer Associate (AZ-500)</h3><div class="meta">Microsoft · 2024</div></div></div>
-      <div class="cert"><span class="logo">MS</span><div><h3>Azure Administrator Associate (AZ-104)</h3><div class="meta">Microsoft · 2024</div></div></div>
-      <div class="cert"><span class="logo">MS</span><div><h3>Azure Fundamentals (AZ-900)</h3><div class="meta">Microsoft · 2023</div></div></div>
-      <div class="cert"><span class="logo">HW</span><div><h3>Huawei Cloud EPC</h3><div class="meta">Huawei · 2023</div></div></div>
-      <div class="cert"><span class="logo">HW</span><div><h3>HCIA – 5G</h3><div class="meta">Huawei · 2020</div></div></div>
-      <div class="cert"><span class="logo">HW</span><div><h3>HCIA – Routing &amp; Switching</h3><div class="meta">Huawei · 2019</div></div></div>
-      <div class="cert"><span class="logo">HW</span><div><h3>Huawei ICT Competition Middle East</h3><div class="meta">Huawei · 2020</div><div class="award">1st in Iraq · 2nd in the Middle East (team)</div></div></div>
-      <div class="cert"><span class="logo">HW</span><div><h3>Seeds for the Future Program</h3><div class="meta">Huawei · 2020</div></div></div>
-      <div class="cert"><span class="logo">VM</span><div><h3>Veeam VTSP &amp; VSP</h3><div class="meta">Veeam Software · 2022</div></div></div>
-      <div class="cert"><span class="logo">in</span><div><h3>DevOps, Kubernetes &amp; Docker</h3><div class="meta">LinkedIn Learning · 2023</div></div></div>
-      <div class="cert"><span class="logo">in</span><div><h3>Generative AI &amp; Prompt Engineering</h3><div class="meta">LinkedIn Learning · 2023</div></div></div>
-      <div class="cert"><span class="logo">CS</span><div><h3>Introduction to IoT</h3><div class="meta">Cisco · 2018</div></div></div>
+      <div class="cert glass reveal"><span class="logo ms">MS</span><div><h3>Azure Security Engineer Associate (AZ-500)</h3><div class="meta">Microsoft · 2024</div></div></div>
+      <div class="cert glass reveal"><span class="logo ms">MS</span><div><h3>Azure Administrator Associate (AZ-104)</h3><div class="meta">Microsoft · 2024</div></div></div>
+      <div class="cert glass reveal"><span class="logo ms">MS</span><div><h3>Azure Fundamentals (AZ-900)</h3><div class="meta">Microsoft · 2023</div></div></div>
+      <div class="cert glass reveal"><span class="logo hw">HW</span><div><h3>Huawei ICT Competition Middle East</h3><div class="meta">Huawei · 2020</div><span class="award">🏆 1st in Iraq · 2nd in Middle East (team)</span></div></div>
+      <div class="cert glass reveal"><span class="logo hw">HW</span><div><h3>Huawei Cloud EPC</h3><div class="meta">Huawei · 2023</div></div></div>
+      <div class="cert glass reveal"><span class="logo hw">HW</span><div><h3>HCIA – 5G</h3><div class="meta">Huawei · 2020</div></div></div>
+      <div class="cert glass reveal"><span class="logo hw">HW</span><div><h3>HCIA – Routing &amp; Switching</h3><div class="meta">Huawei · 2019</div></div></div>
+      <div class="cert glass reveal"><span class="logo hw">HW</span><div><h3>Seeds for the Future Program</h3><div class="meta">Huawei · 2020</div></div></div>
+      <div class="cert glass reveal"><span class="logo vm">VM</span><div><h3>Veeam VTSP &amp; VSP</h3><div class="meta">Veeam Software · 2022</div></div></div>
+      <div class="cert glass reveal"><span class="logo in">in</span><div><h3>DevOps, Kubernetes &amp; Docker</h3><div class="meta">LinkedIn Learning · 2023</div></div></div>
+      <div class="cert glass reveal"><span class="logo in">in</span><div><h3>Generative AI &amp; Prompt Engineering</h3><div class="meta">LinkedIn Learning · 2023</div></div></div>
+      <div class="cert glass reveal"><span class="logo cs">CS</span><div><h3>Introduction to IoT</h3><div class="meta">Cisco · 2018</div></div></div>
     </div>
   </section>
 
   <section id="education">
-    <p class="eyebrow">Education</p>
-    <h2>Education &amp; Languages</h2>
-    <div class="card">
-      <div class="edu"><h3>B.Sc. Electronics &amp; Communications Engineering</h3><span class="org">2018 – 2021</span></div>
+    <p class="eyebrow reveal">// education</p>
+    <h2 class="reveal">Education &amp; Languages</h2>
+    <div class="edu glass reveal">
+      <div class="row"><h3>B.Sc. Electronics &amp; Communications Engineering</h3><span class="when">2018 – 2021</span></div>
       <p>Ninevah University · Coursework in programming, computer networks, communication systems and digital communication.</p>
       <div class="tags"><span class="tag">Arabic: native</span><span class="tag">English: intermediate (B1)</span></div>
     </div>
   </section>
 
   <section id="interests">
-    <p class="eyebrow">Beyond the job</p>
-    <h2>Interests</h2>
-    <div class="chips">
+    <p class="eyebrow reveal">// beyond the job</p>
+    <h2 class="reveal">Interests</h2>
+    <div class="chips reveal">
       <span class="chip">Zero Trust &amp; cybersecurity</span>
       <span class="chip">Cloud &amp; hybrid infrastructure</span>
       <span class="chip">Automation &amp; DevOps</span>
@@ -357,21 +449,102 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:13px;border-top:1px soli
     </div>
   </section>
 
-  <section id="contact">
-    <div class="contact-box">
-      <p class="eyebrow">Contact</p>
-      <h2 style="margin-bottom:10px">Let's work together</h2>
-      <p>I'm open to infrastructure, cloud and security roles, consulting and project work. The fastest way to reach me is by email or LinkedIn.</p>
-      <div class="actions" style="margin-top:0">
-        <a class="btn primary" href="mailto:harithm260@gmail.com">harithm260@gmail.com</a>
-        <a class="btn" href="https://www.linkedin.com/in/harithmmj" target="_blank" rel="noopener">linkedin.com/in/harithmmj</a>
-      </div>
+  <div class="contact glass reveal" id="contact">
+    <p class="eyebrow">// contact</p>
+    <h2>Let's build something <span class="grad-text">secure</span></h2>
+    <p>Infrastructure, cloud and security work, consulting or projects. The fastest way to reach me is by email or LinkedIn.</p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:harithm260@gmail.com">harithm260@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/harithmmj" target="_blank" rel="noopener">linkedin.com/in/harithmmj</a>
     </div>
-  </section>
+  </div>
 </main>
 
-<footer>
-  <div class="wrap">© 2026 Harith Mahmood</div>
-</footer>
+<footer><div class="wrap">© 2026 Harith Mahmood</div></footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.classList.add('js');
+
+  // reveal on scroll, staggered within a row
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var el = e.target, sibs = Array.prototype.filter.call(el.parentNode.children, function(c){return c.classList.contains('reveal');});
+      el.style.transitionDelay = Math.min(sibs.indexOf(el) % 3, 2) * 80 + 'ms';
+      el.classList.add('in'); io.unobserve(el);
+      var n = el.querySelector('[data-count]'); if(n) count(n);
+    });
+  }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  // animated counters
+  function count(el){
+    var to = parseFloat(el.dataset.count), dec = +(el.dataset.dec||0);
+    if(reduce){ el.textContent = to.toFixed(dec); return; }
+    var t0 = null, dur = 1400;
+    function step(t){ if(!t0) t0 = t; var p = Math.min((t-t0)/dur,1), e = 1-Math.pow(1-p,3);
+      el.textContent = (to*e).toFixed(dec); if(p<1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+
+  // typing role rotator
+  var roles = ['Infrastructure Security Engineer','Zero Trust & Network Security','VMware & Hybrid Cloud','Microsoft 365 & Entra ID','Automation with Python & Terraform'];
+  var typed = document.getElementById('typed');
+  if(!reduce){
+    var i = 0, j = roles[0].length, del = true;
+    setTimeout(function tick(){
+      var w = roles[i];
+      if(del){ j--; if(j===0){ del=false; i=(i+1)%roles.length; } }
+      else { j++; if(j===roles[i].length){ del=true; typed.textContent = roles[i]; return setTimeout(tick,2200); } }
+      typed.textContent = roles[i].slice(0,j);
+      setTimeout(tick, del?28:55);
+    }, 2600);
+  }
+
+  // spotlight that follows the cursor on glass cards
+  document.querySelectorAll('.glass').forEach(function(c){
+    c.addEventListener('pointermove', function(e){
+      var r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX-r.left)+'px');
+      c.style.setProperty('--my', (e.clientY-r.top)+'px');
+    });
+  });
+
+  // project filters
+  var cards = document.querySelectorAll('#projects .card');
+  document.querySelectorAll('.filter').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.filter').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      var f = b.dataset.f;
+      cards.forEach(function(c){
+        var show = f==='all' || c.dataset.cat.split(' ').indexOf(f) > -1;
+        c.classList.toggle('hide', !show);
+        if(show){ c.classList.add('in'); }
+      });
+    });
+  });
+
+  // nav: blur on scroll, progress bar, active section, timeline fill
+  var nav = document.getElementById('nav'), bar = document.getElementById('progress');
+  var links = document.querySelectorAll('.links a');
+  var secs = Array.prototype.map.call(links, function(a){ return document.querySelector(a.getAttribute('href')); });
+  var tl = document.getElementById('timeline'), fill = document.getElementById('tlfill');
+  function onScroll(){
+    var y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    nav.classList.toggle('scrolled', y > 10);
+    bar.style.width = (h>0 ? y/h*100 : 0) + '%';
+    var cur = -1;
+    secs.forEach(function(s,k){ if(s && s.getBoundingClientRect().top < innerHeight*0.4) cur = k; });
+    links.forEach(function(a,k){ a.classList.toggle('active', k===cur); });
+    var r = tl.getBoundingClientRect();
+    var p = Math.max(0, Math.min(1, (innerHeight*0.6 - r.top) / r.height));
+    fill.style.height = (p * (r.height-16)) + 'px';
+  }
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+})();
+</script>
 </body>
 </html>
