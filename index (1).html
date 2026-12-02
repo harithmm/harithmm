@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harith Mahmood | Infrastructure Security Engineer</title>
+<meta name="description" content="Harith Mahmood: Infrastructure Security Engineer with 13+ years across networks, virtualization, cloud and security in Iraq.">
+<meta property="og:title" content="Harith Mahmood | Infrastructure Security Engineer">
+<meta property="og:description" content="Networks, virtualization, cloud and security. Projects, experience and certifications.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --text:#111827; --muted:#5b6474;
+  --line:#e3e6eb; --accent:#0e7490; --accent-soft:#e0f2f6; --dot:#16a34a;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b0f14; --surface:#121820; --text:#e6e9ee; --muted:#9aa4b2;
+    --line:#222b36; --accent:#22d3ee; --accent-soft:#0f2a33; --dot:#4ade80;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b0f14; --surface:#121820; --text:#e6e9ee; --muted:#9aa4b2;
+  --line:#222b36; --accent:#22d3ee; --accent-soft:#0f2a33; --dot:#4ade80;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:Inter,system-ui,-apple-system,sans-serif;line-height:1.65;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+.brand{font-weight:700;color:var(--text)}
+.brand:hover{text-decoration:none}
+nav .links{display:flex;gap:20px;font-size:14px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav .links a{color:var(--muted)}
+nav .links a:hover{color:var(--text);text-decoration:none}
+@media (max-width:640px){ .brand{display:none} nav .links{gap:16px} }
+
+header{padding:72px 0 48px}
+.hero{display:flex;gap:32px;align-items:center;flex-wrap:wrap}
+.avatar{width:128px;height:128px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:var(--accent-soft);color:var(--accent);font-size:40px;font-weight:700;overflow:hidden;
+  box-shadow:0 0 0 1px var(--line)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.hero-text{flex:1;min-width:260px}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:var(--surface)}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--dot)}
+h1{font-size:clamp(32px,6vw,48px);margin:14px 0 4px;line-height:1.15;letter-spacing:-.02em}
+.role{color:var(--accent);font-weight:600;font-size:18px;margin:0 0 14px}
+.bio{color:var(--muted);margin:0;max-width:62ch}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-block;padding:9px 18px;border-radius:8px;border:1px solid var(--line);
+  background:var(--surface);color:var(--text);font-size:14px;font-weight:500}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .btn.primary{color:#04232b}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .btn.primary{color:#04232b} }
+.btn:hover{text-decoration:none;border-color:var(--accent)}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:40px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat b{display:block;font-size:26px;letter-spacing:-.02em}
+.stat span{color:var(--muted);font-size:13px}
+@media (max-width:640px){ .stats{grid-template-columns:repeat(2,1fr)} }
+
+section{padding:56px 0;border-top:1px solid var(--line)}
+.eyebrow{font-size:12px;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px}
+h2{font-size:28px;margin:0 0 28px;letter-spacing:-.01em}
+h3{margin:0;font-size:17px;line-height:1.4}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;
+  display:flex;flex-direction:column;gap:10px}
+.card .org{font-size:13px;color:var(--muted)}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.tag{background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:2px 8px;font-size:12px;font-weight:500}
+.more{margin-top:20px;color:var(--muted);font-size:14.5px}
+.more ul{margin:8px 0 0;padding-left:18px;columns:2;column-gap:32px}
+@media (max-width:640px){ .more ul{columns:1} }
+
+.timeline{position:relative;padding-left:24px}
+.timeline::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.job{position:relative;margin-bottom:32px}
+.job:last-child{margin-bottom:0}
+.job::before{content:"";position:absolute;left:-24px;top:7px;width:12px;height:12px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--accent)}
+.job-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.job .when{font-size:13px;color:var(--muted)}
+.job .org{color:var(--accent);font-weight:500;font-size:14.5px}
+.job ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:14.5px}
+.job li{margin-bottom:4px}
+.sub{margin-top:10px;padding-left:14px;border-left:2px solid var(--line)}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.skill h3{font-size:14px;margin-bottom:10px}
+
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.cert{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);
+  border-radius:12px;padding:14px 16px}
+.cert .logo{flex:none;width:38px;height:38px;border-radius:8px;display:grid;place-items:center;
+  font-size:11px;font-weight:700;background:var(--accent-soft);color:var(--accent)}
+.cert h3{font-size:14.5px}
+.cert .meta{font-size:13px;color:var(--muted)}
+.award{font-size:12px;color:var(--dot);font-weight:600}
+
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14.5px}
+
+.edu{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.contact-box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px}
+.contact-box p{color:var(--muted);margin:0 0 18px;max-width:60ch}
+footer{padding:28px 0 40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<!--
+  Editing tips:
+  - Photo: put your photo next to this file named photo.jpg (square works best).
+  - CV: put your CV next to this file named cv.pdf.
+  - To add a project or certificate, copy a whole card block and edit it.
+-->
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Harith Mahmood</a>
+    <div class="links">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+  <header>
+    <div class="hero">
+      <div class="avatar" aria-hidden="true">
+        <img src="photo.jpg" alt="" onerror="this.remove()">HM
+      </div>
+      <div class="hero-text">
+        <span class="status">Mosul, Iraq · Open to opportunities</span>
+        <h1>Harith Mahmood</h1>
+        <p class="role">Infrastructure Security Engineer</p>
+        <p class="bio">I design, secure and run the infrastructure that organizations depend on: enterprise networks, virtualized data centers, hybrid cloud and identity. Over 13 years I've worked across ISPs, a national LTE telecom operator and a university, from perimeter firewalls and Zero Trust access to VMware, OpenStack and Microsoft 365.</p>
+        <div class="actions">
+          <a class="btn primary" href="mailto:harithm260@gmail.com">Email me</a>
+          <a class="btn" href="https://www.linkedin.com/in/harithmmj" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="cv.pdf" target="_blank">Download CV</a>
+        </div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>13+</b><span>Years in networks &amp; infrastructure</span></div>
+      <div class="stat"><b>18</b><span>Certifications</span></div>
+      <div class="stat"><b>15+</b><span>Delivered projects</span></div>
+      <div class="stat"><b>99.9%</b><span>Network uptime achieved</span></div>
+    </div>
+  </header>
+
+  <section id="projects">
+    <p class="eyebrow">Selected work</p>
+    <h2>Projects</h2>
+    <div class="grid">
+      <article class="card">
+        <span class="org">Ninevah University · 2026</span>
+        <h3>Microsoft 365 Cloud &amp; Digital Transformation</h3>
+        <p>Deployed and integrated Entra ID, Teams, Power Apps, Power Automate and Microsoft 365 to automate administrative workflows, centralize user and device identity, and lay the foundation for a university-wide digital workplace.</p>
+        <div class="tags"><span class="tag">Microsoft 365</span><span class="tag">Entra ID</span><span class="tag">Power Automate</span></div>
+      </article>
+      <article class="card">
+        <span class="org">Ninevah University · 2026</span>
+        <h3>Enterprise Firewall Implementation</h3>
+        <p>Implemented a FortiGate 200F at the campus perimeter: firewall policies, VLAN segmentation, routing, NAT and secure access controls, with ongoing monitoring and tuning for consistent enforcement across the network.</p>
+        <div class="tags"><span class="tag">FortiGate</span><span class="tag">Network Security</span><span class="tag">VLAN</span></div>
+      </article>
+      <article class="card">
+        <span class="org">Ninevah University · 2026</span>
+        <h3>Cloudflare Zero Trust Access (ZTNA)</h3>
+        <p>Rolled out Cloudflare Zero Trust to give staff secure, identity-based access to internal services without exposing them to the internet.</p>
+        <div class="tags"><span class="tag">Cloudflare</span><span class="tag">Zero Trust</span></div>
+      </article>
+      <article class="card">
+        <span class="org">College of Medicine, Ninevah University · 2025</span>
+        <h3>E-Examination Infrastructure Redesign</h3>
+        <p>Rebuilt the college's IT infrastructure from scratch with new routers, switches, servers and access points from Huawei, MikroTik, Ubiquiti and Microsoft. It now runs online exams for about 300 students at once.</p>
+        <div class="tags"><span class="tag">Networking</span><span class="tag">Wi-Fi</span><span class="tag">Servers</span></div>
+      </article>
+      <article class="card">
+        <span class="org">Ninevah University · 2024</span>
+        <h3>Open Journal System (OJS) Deployment</h3>
+        <p>Deployed OJS for academic submissions, peer review and editorial workflows, with multi-journal support, university branding, email notifications, role-based access and staff training.</p>
+        <div class="tags"><span class="tag">Linux</span><span class="tag">Web Apps</span><span class="tag">Email</span></div>
+      </article>
+      <article class="card">
+        <span class="org">Fastlink Telecom · 2024</span>
+        <h3>Domain Migration to Microsoft 365</h3>
+        <p>Moved the company to a new secure domain: SSL, Microsoft licensing, email migration to Microsoft 365, server virtualization, call-center infrastructure and every employee PC joined to the new domain.</p>
+        <div class="tags"><span class="tag">Active Directory</span><span class="tag">Azure</span><span class="tag">M365</span></div>
+      </article>
+      <article class="card">
+        <span class="org">Fastlink Telecom · 2024</span>
+        <h3>Veeam Optimization &amp; Security</h3>
+        <p>Redesigned Veeam Backup &amp; Replication for performance and reliability, added Veeam ONE for monitoring and reporting, and extended protection to every endpoint with Veeam PC Backup.</p>
+        <div class="tags"><span class="tag">Veeam</span><span class="tag">Backup</span><span class="tag">DR</span></div>
+      </article>
+      <article class="card">
+        <span class="org">Fastlink Telecom · 2023</span>
+        <h3>LTE Core Swap &amp; Modernization</h3>
+        <p>Took part in replacing and modernizing the LTE core on Huawei NFV and OpenStack to improve performance, scalability and reliability for mobile subscribers.</p>
+        <div class="tags"><span class="tag">NFV</span><span class="tag">OpenStack</span><span class="tag">LTE</span></div>
+      </article>
+      <article class="card">
+        <span class="org">Fastlink Telecom · 2023</span>
+        <h3>Dell Storage Swap</h3>
+        <p>Migrated from Dell Unity to PowerStore and integrated Veeam with VMware-compatible storage, Cisco MDS SAN switches and Data Domain for secure, scalable data protection.</p>
+        <div class="tags"><span class="tag">SAN</span><span class="tag">PowerStore</span><span class="tag">VMware</span></div>
+      </article>
+    </div>
+    <div class="more">
+      <strong>Also delivered:</strong>
+      <ul>
+        <li>Warith International Cancer Institution: Veeam backup system (2025)</li>
+        <li>Ministry of Planning: census project infrastructure (2024)</li>
+        <li>FastServe and FastSim web applications: Docker Swarm, Jenkins CI/CD, Nginx, FortiWeb (2022–2023)</li>
+        <li>HCI data center deployment on Cisco HyperFlex (2023)</li>
+        <li>LTE core: Huawei Cloud UGW capacity expansion (2022)</li>
+        <li>NLP Arabic text analysis model (2022)</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="experience">
+    <p class="eyebrow">Career</p>
+    <h2>Experience</h2>
+    <div class="timeline">
+      <div class="job">
+        <div class="job-head"><h3>Ninevah University</h3><span class="when">Dec 2024 – Present</span></div>
+        <div class="org">Mosul, Iraq</div>
+        <div class="sub">
+          <div class="job-head"><strong>Infrastructure Security Engineer</strong><span class="when">Oct 2025 – Present</span></div>
+          <ul>
+            <li>Own IT and information security policy for the university, and secure the perimeter, identity and remote access.</li>
+            <li>Led the FortiGate firewall, Cloudflare Zero Trust and Microsoft 365 / Entra ID rollouts.</li>
+          </ul>
+        </div>
+        <div class="sub">
+          <div class="job-head"><strong>System Engineer</strong><span class="when">Dec 2024 – Sep 2025</span></div>
+          <ul>
+            <li>Ran core infrastructure across campuses: servers, storage, VMware ESXi and vCenter, and enterprise networks.</li>
+            <li>Administered Google Workspace and Microsoft 365, including accounts, security settings and access policies.</li>
+            <li>Led escalated IT support and trained staff on core systems.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
+        <div class="job-head"><h3>Infrastructure Engineer</h3><span class="when">Dec 2021 – Nov 2024</span></div>
+        <div class="org">Fastlink Telecom · Erbil, Iraq</div>
+        <ul>
+          <li>Ran VMware vSphere, Windows Server and Linux environments supporting the operator's LTE services.</li>
+          <li>Maintained OpenStack for Huawei's LTE private cloud, and used Kubernetes for containerized telecom workloads.</li>
+          <li>Managed SAN/NAS storage and backup with Veeam and Dell Data Domain.</li>
+          <li>Automated deployments with Jenkins, Python and Terraform; secured apps and mail with FortiWeb and Cisco IronPort.</li>
+          <li>Administered call-center VoIP (Cisco CUCM, UCCX, Calabrio) and led team initiatives.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="job-head"><h3>Network Engineer</h3><span class="when">Oct 2018 – Jul 2021</span></div>
+        <div class="org">CloudTech IT Solutions · Mosul, Iraq</div>
+        <ul>
+          <li>Designed and maintained network infrastructure, achieving 99.9% uptime.</li>
+          <li>Deployed firewalls, VPNs and access controls to harden client networks.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="job-head"><h3>Seeds for the Future Intern</h3><span class="when">Jun 2020 – Oct 2020</span></div>
+        <div class="org">Huawei · Remote</div>
+        <ul>
+          <li>Hands-on training in data communication, network security, WLAN, cloud, AI and 5G.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="job-head"><h3>Network Administrator</h3><span class="when">Jan 2013 – Dec 2017</span></div>
+        <div class="org">UF-Link ISP · Mosul, Iraq</div>
+        <ul>
+          <li>Monitored ISP network operations, configured equipment and provided first-line support.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <p class="eyebrow">Toolbox</p>
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="card skill"><h3>Security</h3><div class="tags"><span class="tag">FortiGate</span><span class="tag">FortiWeb / WAF</span><span class="tag">Cloudflare Zero Trust</span><span class="tag">SentinelOne XDR</span><span class="tag">IronPort</span><span class="tag">Nmap</span><span class="tag">Security Policy</span></div></div>
+      <div class="card skill"><h3>Cloud &amp; Identity</h3><div class="tags"><span class="tag">Microsoft Azure</span><span class="tag">Entra ID</span><span class="tag">Microsoft 365</span><span class="tag">AWS</span><span class="tag">OpenStack</span><span class="tag">Huawei LTE Cloud</span></div></div>
+      <div class="card skill"><h3>Virtualization &amp; Servers</h3><div class="tags"><span class="tag">VMware vSphere</span><span class="tag">ESXi / vCenter</span><span class="tag">KVM</span><span class="tag">Cisco HyperFlex</span><span class="tag">Cisco UCS</span><span class="tag">HPE ProLiant</span></div></div>
+      <div class="card skill"><h3>Storage &amp; Backup</h3><div class="tags"><span class="tag">Veeam B&amp;R</span><span class="tag">Veeam ONE</span><span class="tag">Dell PowerStore</span><span class="tag">Dell Unity</span><span class="tag">Data Domain</span><span class="tag">Huawei OceanStor</span></div></div>
+      <div class="card skill"><h3>Networking</h3><div class="tags"><span class="tag">Cisco</span><span class="tag">Huawei</span><span class="tag">MikroTik</span><span class="tag">OSPF</span><span class="tag">VLAN</span><span class="tag">VPN</span><span class="tag">SAN switching</span></div></div>
+      <div class="card skill"><h3>Systems</h3><div class="tags"><span class="tag">Windows Server</span><span class="tag">Active Directory</span><span class="tag">Exchange</span><span class="tag">Linux (Ubuntu, CentOS)</span><span class="tag">Nginx</span><span class="tag">IIS</span></div></div>
+      <div class="card skill"><h3>DevOps &amp; Automation</h3><div class="tags"><span class="tag">Python</span><span class="tag">PowerShell</span><span class="tag">Bash</span><span class="tag">Terraform</span><span class="tag">Jenkins</span><span class="tag">Docker</span><span class="tag">Kubernetes</span></div></div>
+      <div class="card skill"><h3>AI &amp; Data</h3><div class="tags"><span class="tag">NLP</span><span class="tag">TensorFlow</span><span class="tag">PyTorch</span><span class="tag">Transformers</span><span class="tag">SQL Server</span><span class="tag">PostgreSQL</span></div></div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <p class="eyebrow">Credentials</p>
+    <h2>Certifications &amp; Awards</h2>
+    <div class="certs">
+      <div class="cert"><span class="logo">MS</span><div><h3>Azure Security Engineer Associate (AZ-500)</h3><div class="meta">Microsoft · 2024</div></div></div>
+      <div class="cert"><span class="logo">MS</span><div><h3>Azure Administrator Associate (AZ-104)</h3><div class="meta">Microsoft · 2024</div></div></div>
+      <div class="cert"><span class="logo">MS</span><div><h3>Azure Fundamentals (AZ-900)</h3><div class="meta">Microsoft · 2023</div></div></div>
+      <div class="cert"><span class="logo">HW</span><div><h3>Huawei Cloud EPC</h3><div class="meta">Huawei · 2023</div></div></div>
+      <div class="cert"><span class="logo">HW</span><div><h3>HCIA – 5G</h3><div class="meta">Huawei · 2020</div></div></div>
+      <div class="cert"><span class="logo">HW</span><div><h3>HCIA – Routing &amp; Switching</h3><div class="meta">Huawei · 2019</div></div></div>
+      <div class="cert"><span class="logo">HW</span><div><h3>Huawei ICT Competition Middle East</h3><div class="meta">Huawei · 2020</div><div class="award">1st in Iraq · 2nd in the Middle East (team)</div></div></div>
+      <div class="cert"><span class="logo">HW</span><div><h3>Seeds for the Future Program</h3><div class="meta">Huawei · 2020</div></div></div>
+      <div class="cert"><span class="logo">VM</span><div><h3>Veeam VTSP &amp; VSP</h3><div class="meta">Veeam Software · 2022</div></div></div>
+      <div class="cert"><span class="logo">in</span><div><h3>DevOps, Kubernetes &amp; Docker</h3><div class="meta">LinkedIn Learning · 2023</div></div></div>
+      <div class="cert"><span class="logo">in</span><div><h3>Generative AI &amp; Prompt Engineering</h3><div class="meta">LinkedIn Learning · 2023</div></div></div>
+      <div class="cert"><span class="logo">CS</span><div><h3>Introduction to IoT</h3><div class="meta">Cisco · 2018</div></div></div>
+    </div>
+  </section>
+
+  <section id="education">
+    <p class="eyebrow">Education</p>
+    <h2>Education &amp; Languages</h2>
+    <div class="card">
+      <div class="edu"><h3>B.Sc. Electronics &amp; Communications Engineering</h3><span class="org">2018 – 2021</span></div>
+      <p>Ninevah University · Coursework in programming, computer networks, communication systems and digital communication.</p>
+      <div class="tags"><span class="tag">Arabic: native</span><span class="tag">English: intermediate (B1)</span></div>
+    </div>
+  </section>
+
+  <section id="interests">
+    <p class="eyebrow">Beyond the job</p>
+    <h2>Interests</h2>
+    <div class="chips">
+      <span class="chip">Zero Trust &amp; cybersecurity</span>
+      <span class="chip">Cloud &amp; hybrid infrastructure</span>
+      <span class="chip">Automation &amp; DevOps</span>
+      <span class="chip">AI &amp; Arabic NLP</span>
+      <span class="chip">5G &amp; telecom</span>
+      <span class="chip">Digital transformation in education</span>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact-box">
+      <p class="eyebrow">Contact</p>
+      <h2 style="margin-bottom:10px">Let's work together</h2>
+      <p>I'm open to infrastructure, cloud and security roles, consulting and project work. The fastest way to reach me is by email or LinkedIn.</p>
+      <div class="actions" style="margin-top:0">
+        <a class="btn primary" href="mailto:harithm260@gmail.com">harithm260@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/harithmmj" target="_blank" rel="noopener">linkedin.com/in/harithmmj</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Harith Mahmood</div>
+</footer>
+</body>
+</html>
